@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, CreditCard, MapPin, User, Phone, Mail, Lock, CheckCircle } from 'lucide-react';
@@ -36,10 +36,19 @@ interface FormData {
   installments: number;
 }
 
+export const dynamic = 'force-dynamic';
+
 export default function CheckoutPage() {
   const router = useRouter();
   const { state } = useApp();
   const { clearCart } = useAppActions();
+  
+  // Client-side only guard
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
   
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -71,6 +80,18 @@ export default function CheckoutPage() {
   const { items, total, itemCount } = state.cart;
   const shippingCost = total >= 200 ? 0 : 25;
   const finalTotal = total + shippingCost;
+
+  // Show loading on server side
+  if (!isClient) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-neon-purple border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-dark-muted">Carregando checkout...</p>
+        </div>
+      </div>
+    );
+  }
 
   // Redirect if cart is empty
   if (items.length === 0 && !orderComplete) {
@@ -557,3 +578,4 @@ export default function CheckoutPage() {
     </div>
   );
 }
+

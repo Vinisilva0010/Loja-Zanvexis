@@ -23,7 +23,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { ProductCard } from '@/components/ProductCard';
-import products from '@/data/products.json';
+import productsData from '@/data/products.json';
 
 interface ProductPageProps {
   params: {
@@ -37,6 +37,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
 
+  const products = productsData as Product[];
   const product = products.find((p: Product) => p.id === parseInt(params.id));
   
   if (!product) {
@@ -98,7 +99,7 @@ export default function ProductPage({ params }: ProductPageProps) {
       {/* Back Button */}
       <Button
         variant="ghost"
-        onClick={() => window.history.back()}
+        onClick={() => typeof window !== 'undefined' && window.history.back()}
         className="mb-6 flex items-center space-x-2"
       >
         <ArrowLeft size={16} />
@@ -296,7 +297,9 @@ export default function ProductPage({ params }: ProductPageProps) {
       <Card className="mt-12">
         <h2 className="text-2xl font-bold text-dark-text mb-6">Especificações</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {Object.entries(product.specifications).map(([key, value]) => (
+          {Object.entries(product.specifications)
+            .filter(([_, value]) => value !== undefined)
+            .map(([key, value]) => (
             <div key={key} className="flex justify-between py-2 border-b border-dark-border last:border-b-0">
               <span className="text-dark-muted capitalize">
                 {key.replace('_', ' ')}:
@@ -321,3 +324,4 @@ export default function ProductPage({ params }: ProductPageProps) {
     </div>
   );
 }
+

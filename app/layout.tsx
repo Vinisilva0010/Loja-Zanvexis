@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { AppProvider } from '@/contexts/AppContext';
@@ -15,8 +15,7 @@ export const metadata: Metadata = {
   creator: 'Zanvexis',
   publisher: 'Zanvexis Tech Store',
   robots: 'index, follow',
-  viewport: 'width=device-width, initial-scale=1',
-  themeColor: '#a855f7',
+  metadataBase: new URL('https://zanvexis-tech.vercel.app'),
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
@@ -31,6 +30,12 @@ export const metadata: Metadata = {
     description: 'Encontre os melhores gadgets, eletrônicos e acessórios tech com preços competitivos.',
     creator: '@zanvexis',
   },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#a855f7',
 };
 
 export default function RootLayout({
@@ -54,3 +59,4 @@ export default function RootLayout({
     </html>
   );
 }
+

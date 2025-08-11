@@ -10,7 +10,7 @@ export interface Product {
   reviews: number;
   inStock: boolean;
   featured: boolean;
-  specifications: Record<string, string>;
+  specifications: Record<string, string | undefined>;
 }
 
 export interface CartItem {
@@ -49,3 +49,4 @@ export interface AppState {
   auth: AuthState;
   favorites: number[];
 }
+

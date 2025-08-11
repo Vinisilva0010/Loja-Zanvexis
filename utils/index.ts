@@ -59,7 +59,7 @@ export function sortProducts(products: Product[], sortBy: string): Product[] {
 // Get unique categories from products
 export function getCategories(products: Product[]): string[] {
   const categories = products.map(product => product.category);
-  return [...new Set(categories)];
+  return Array.from(new Set(categories));
 }
 
 // Format category name for display
@@ -145,3 +145,4 @@ export const storage = {
     }
   },
 };
+

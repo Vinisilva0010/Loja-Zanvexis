@@ -5,13 +5,16 @@ import { useSearchParams } from 'next/navigation';
 import { Hero } from '@/components/Hero';
 import { ProductGrid } from '@/components/ProductGrid';
 import { Loading } from '@/components/ui/Loading';
-import products from '@/data/products.json';
+import productsData from '@/data/products.json';
+import { Product } from '@/types';
 
 function HomeContent() {
   const searchParams = useSearchParams();
   const searchTerm = searchParams.get('search') || '';
   const category = searchParams.get('category') || '';
   const featured = searchParams.get('featured') === 'true';
+
+  const products = productsData as Product[];
 
   return (
     <>
@@ -36,3 +39,4 @@ export default function Home() {
     </Suspense>
   );
 }
+

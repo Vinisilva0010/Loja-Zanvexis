@@ -9,7 +9,8 @@ import { CartItem } from '@/components/CartItem';
 import { ProductCard } from '@/components/ProductCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import products from '@/data/products.json';
+import productsData from '@/data/products.json';
+import { Product } from '@/types';
 
 export default function CartPage() {
   const { state } = useApp();
@@ -24,6 +25,7 @@ export default function CartPage() {
 
   // Suggested products (featured products not in cart)
   const cartProductIds = items.map(item => item.product.id);
+  const products = productsData as Product[];
   const suggestedProducts = products
     .filter(product => product.featured && !cartProductIds.includes(product.id))
     .slice(0, 4);
@@ -60,7 +62,7 @@ export default function CartPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {suggestedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product as Product} />
               ))}
             </div>
           </div>
@@ -193,7 +195,7 @@ export default function CartPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {suggestedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product as Product} />
             ))}
           </div>
         </div>
@@ -201,3 +203,4 @@ export default function CartPage() {
     </div>
   );
 }
+

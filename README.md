@@ -224,3 +224,4 @@ Contribuições são bem-vindas! Sinta-se à vontade para:
 ---
 
 **🚀 Developed with ❤️ using Next.js, TypeScript & TailwindCSS**
+

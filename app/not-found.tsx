@@ -39,7 +39,7 @@ export default function NotFound() {
             <Button 
               variant="outline" 
               size="lg" 
-              onClick={() => window.history.back()}
+              onClick={() => typeof window !== 'undefined' && window.history.back()}
               className="w-full sm:w-auto"
             >
               <ArrowLeft size={20} className="mr-2" />

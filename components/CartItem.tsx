@@ -140,3 +140,4 @@ export const CartItem: React.FC<CartItemProps> = ({ item }) => {
     </div>
   );
 };
+

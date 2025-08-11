@@ -164,7 +164,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   // Save state to localStorage whenever it changes
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('zanvexis-app-state', JSON.stringify(state));
+      try {
+        localStorage.setItem('zanvexis-app-state', JSON.stringify(state));
+      } catch (error) {
+        console.warn('Failed to save state to localStorage:', error);
+      }
     }
   }, [state]);
 
@@ -200,3 +204,4 @@ export const useAppActions = () => {
     removeFromFavorites: (productId: number) => dispatch({ type: 'REMOVE_FROM_FAVORITES', payload: productId }),
   };
 };
+

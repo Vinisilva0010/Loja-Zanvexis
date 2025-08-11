@@ -142,7 +142,9 @@ export default function LoginPage() {
     setIsLoading(false);
     
     // Redirect to previous page or home
-    const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/';
+    const returnUrl = typeof window !== 'undefined' 
+      ? new URLSearchParams(window.location.search).get('returnUrl') || '/' 
+      : '/';
     router.push(returnUrl);
   };
 
@@ -343,3 +345,4 @@ export default function LoginPage() {
     </div>
   );
 }
+
